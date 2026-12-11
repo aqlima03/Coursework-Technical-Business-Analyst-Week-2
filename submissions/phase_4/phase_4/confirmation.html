@@ -1,0 +1,87 @@
+<!--
+  Screen: Confirmation (confirmation.html)
+  Stories: SR-10, SR-09, SR-17, SR-22
+  Key data shown: Promise reference number (fictional), account reference, promised amount, promised payment date, next steps.
+  Business rule: Confirmation appears only after the promise has been successfully recorded against the verified account (SR-10, SR-09); visiting directly without a recorded promise redirects away. The message says the promise was recorded, not that payment was received (SR-10, SR-22). The confirmation event is recorded (SR-10, SR-17).
+  Next step: Return to account summary -> account-summary.html, or Exit -> index.html
+  Branch outcome: None (end of the main journey). No recorded promise -> payment-plan.html; not verified -> verification.html. The write-back failure path (SR-09, SR-21) is not simulated.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promise to pay recorded | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="confirmation" data-requires="committed">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=help">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="steps" aria-label="Progress">
+      <li class="done">1 Verify identity</li>
+      <li class="done">2 Review account</li>
+      <li class="done">3 Choose action</li>
+      <li class="done">4 Promise to pay</li>
+      <li aria-current="step">5 Confirmation</li>
+    </ol>
+
+    <div class="alert success" role="status">
+      <h1>Your promise to pay has been recorded</h1>
+      <p>Thank you. We have recorded your promise. This is not a payment receipt: no payment has been taken or received.</p>
+    </div>
+
+    <section class="card">
+      <h2>Your promise</h2>
+      <dl class="facts">
+        <dt>Reference number</dt><dd id="conf-ref"></dd>
+        <dt>Account reference</dt><dd id="conf-account"></dd>
+        <dt>Amount you promised</dt><dd class="balance" id="conf-amount"></dd>
+        <dt>Date you promised to pay</dt><dd id="conf-date"></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>What happens next</h2>
+      <ol>
+        <li>Your promise is now visible to the Legacy Trust collections team.</li>
+        <li>You still need to make your payment by the date above. This portal does not take payments.</li>
+        <li>If your circumstances change before then, you can ask a representative for help.</li>
+      </ol>
+      <div class="actions">
+        <a class="btn teal" href="account-summary.html">Return to account summary</a>
+        <a class="btn secondary" href="index.html" data-exit>Exit</a>
+      </div>
+    </section>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Confirmation</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Confirmation (confirmation.html)</dd>
+        <dt>Stories:</dt><dd>SR-10, SR-09, SR-17, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Fictional reference number, account reference, promised amount, promised date, next steps.</dd>
+        <dt>Business rule:</dt><dd>Shown only after a successful recording (SR-10, SR-09). States a promise was recorded, not that payment was received (SR-10, SR-22). Confirmation event recorded (SR-17).</dd>
+        <dt>Next step:</dt><dd>Return to account summary, or Exit to the landing page</dd>
+        <dt>Branch outcome:</dt><dd>None: end of the main journey. Direct access without a recorded promise is redirected.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!--
+  Screen: Promise to pay (payment-plan.html)
+  Stories: SR-07, SR-08, SR-12, SR-11, SR-18, SR-17, SR-22
+  Key data shown: Collected: amount and intended payment date, optional "I dispute this balance" flag. Shown: outstanding balance, account reference, live summary of the proposed promise. Payment frequency is not collected because the backlog only defines amount and date (SR-07); instalment requests go to a representative (SR-11).
+  Business rule: Required fields cannot be blank; amount must be a valid positive sum; date must be a real date that is not in the past (SR-08). Invalid entries show correction guidance and no commitment is created (SR-08). Per the To-Be workflow the customer can correct once; a second failure records the failure and refers to support. A disputed balance stops submission and is referred for manual review (SR-12). No automated affordability decision is made (SR-06, SR-11). The summary states that a promise is not a payment (SR-07).
+  Next step: Confirm promise to pay (eligibility check passes) -> confirmation.html
+  Branch outcome: Ineligible: disputed balance -> support.html?reason=dispute; second validation failure -> support.html?reason=validation; payment-plan request -> support.html?reason=payment-plan (Exception 2).
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a promise to pay | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="payment-plan" data-requires="action">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=help">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="steps" aria-label="Progress">
+      <li class="done">1 Verify identity</li>
+      <li class="done">2 Review account</li>
+      <li class="done">3 Choose action</li>
+      <li aria-current="step">4 Promise to pay</li>
+      <li>5 Confirmation</li>
+    </ol>
+
+    <h1>Make a promise to pay</h1>
+    <p class="lead">Tell us how much you intend to pay and when. Account <strong id="cust-ref"></strong> has an outstanding balance of <strong id="cust-balance"></strong>.</p>
+
+    <div id="error-summary" class="alert error" role="alert" tabindex="-1" hidden></div>
+    <div id="eligibility-status" class="alert info" role="status" hidden></div>
+
+    <div class="grid-2">
+      <form id="ptp-form" class="card" novalidate>
+        <div class="field">
+          <label for="amount">Amount you will pay
+            <span class="hint" id="amount-hint">In pounds, for example 50 or 50.00.</span>
+          </label>
+          <div class="input-row">
+            <span class="prefix" aria-hidden="true">£</span>
+            <input type="text" id="amount" name="amount" inputmode="decimal" autocomplete="off" aria-describedby="amount-hint amount-error">
+            <button type="button" class="btn secondary" id="full-balance">Use full balance</button>
+          </div>
+          <p class="field-error" id="amount-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="pay-date">Date you will pay
+            <span class="hint" id="pay-date-hint">Today or a later date.</span>
+          </label>
+          <input type="date" id="pay-date" name="payDate" aria-describedby="pay-date-hint pay-date-error">
+          <p class="field-error" id="pay-date-error"></p>
+        </div>
+
+        <div class="field check">
+          <input type="checkbox" id="dispute" name="dispute">
+          <label for="dispute">I do not agree with the balance shown. <span class="hint">A representative will review it before you commit to anything.</span></label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn teal">Confirm promise to pay</button>
+          <a class="btn secondary" href="choose-action.html">Back</a>
+        </div>
+      </form>
+
+      <div>
+        <section class="card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Summary of your promise</h2>
+          <p class="summary-box" id="arrangement-summary" aria-live="polite">Enter an amount and a date to see a summary of your promise-to-pay.</p>
+          <p class="hint">A promise to pay records your commitment. It is not a payment, and no money is taken through this portal.</p>
+        </section>
+        <section class="card" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">Need to pay in instalments?</h2>
+          <p>Payment plans are discussed with a representative, who will consider your circumstances. They cannot be set up online.</p>
+          <a class="btn secondary" href="support.html?reason=payment-plan">Ask for a payment plan</a>
+        </section>
+      </div>
+    </div>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Promise to pay</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Promise to pay (payment-plan.html)</dd>
+        <dt>Stories:</dt><dd>SR-07, SR-08, SR-12, SR-11, SR-18, SR-17, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Collected: amount, payment date, dispute flag. Shown: balance, account reference, summary of the promise. Frequency not collected (not in backlog).</dd>
+        <dt>Business rule:</dt><dd>Required fields, valid positive amount and non-past date (SR-08); one correction attempt then referral (To-Be workflow). Dispute stops submission (SR-12). No automated affordability decision (SR-11). Promise is not a payment (SR-07).</dd>
+        <dt>Next step:</dt><dd>Confirm promise to pay (eligibility check passes) → Confirmation</dd>
+        <dt>Branch outcome:</dt><dd>Ineligible (dispute, or validation failed twice) or payment-plan request → Representative support (Exception 2).</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

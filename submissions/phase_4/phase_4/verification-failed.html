@@ -1,0 +1,79 @@
+<!--
+  Screen: Failed verification (verification-failed.html)
+  Stories: SR-03, SR-02, SR-17, SR-22, SR-13
+  Key data shown: Neutral "we could not verify you" message; guidance to check details; no account data and no indication of which detail was wrong.
+  Business rule: Failed verification blocks access to account information and commitment submission (SR-03). The message is neutral and gives the representative route (SR-03, SR-22). The failed attempt is recorded (SR-03, SR-17). To-Be workflow: one retry; a second failure records the failure and creates a Collections verification case.
+  Next step: Try Again (first failure) -> verification.html
+  Branch outcome: Representative support -> support.html?reason=verification (Exception 1). After a second failure Try Again is withdrawn and the case is created.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification unsuccessful | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="verification-failed">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=verification">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="alert error" role="alert">
+      <h1>We could not verify your identity</h1>
+      <p>The details you entered did not match our records, so we have not shown any account information.</p>
+    </div>
+
+    <section class="card">
+      <h2>What you can do</h2>
+      <p>Check that your account reference and postcode are correct and match the details on your account letter, then try again.</p>
+
+      <div id="retry-block">
+        <p>You have one more attempt.</p>
+        <div class="actions">
+          <a class="btn teal" href="verification.html">Try Again</a>
+          <a class="btn secondary" href="support.html?reason=verification">Speak to a representative</a>
+        </div>
+      </div>
+
+      <div id="final-block" hidden>
+        <div class="alert warn">
+          <p><strong>You have used both attempts.</strong> To keep your account safe, we cannot let you try again online. We have created a case for our Collections verification team to review and contact you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn teal" href="support.html?reason=verification">Speak to a representative</a>
+          <a class="btn secondary" href="index.html">Return to the start</a>
+        </div>
+      </div>
+    </section>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Failed verification</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Failed verification (verification-failed.html)</dd>
+        <dt>Stories:</dt><dd>SR-03, SR-02, SR-17, SR-22, SR-13</dd>
+        <dt>Key data shown:</dt><dd>Neutral error message, instructions to check details, retry and representative routes. No account data.</dd>
+        <dt>Business rule:</dt><dd>Failed verification blocks account access and commitment submission (SR-03). Neutral message with approved representative route (SR-03, SR-22). Attempt recorded (SR-17). One retry; second failure creates a Collections verification case (To-Be workflow).</dd>
+        <dt>Next step:</dt><dd>Try Again → Identity verification</dd>
+        <dt>Branch outcome:</dt><dd>Representative support → Support page (Exception 1). Second failure removes Try Again.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

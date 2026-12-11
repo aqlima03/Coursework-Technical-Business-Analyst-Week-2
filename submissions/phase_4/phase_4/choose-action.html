@@ -1,0 +1,96 @@
+<!--
+  Screen: Choose next action (choose-action.html)
+  Stories: SR-06, SR-07, SR-11, SR-12, SR-13, SR-22
+  Key data shown: Outstanding balance (reminder) and the Phase 1-supported actions: promise-to-pay, payment-plan discussion, dispute the balance, speak to a representative.
+  Business rule: Only Phase 1-supported actions are shown (SR-06). No automated affordability or eligibility decision is made at this step (SR-06, SR-11). Online payment is not offered because automated payment processing is excluded from Phase 1. An option must be selected before continuing (SR-22). Requires a verified, available account.
+  Next step: Continue -> payment-plan.html (promise-to-pay)
+  Branch outcome: Payment-plan discussion -> support.html?reason=payment-plan (SR-11); Dispute -> support.html?reason=dispute (SR-12); Help -> support.html?reason=help (SR-13). Not verified -> verification.html.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose what to do next | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="choose-action" data-requires="action">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=help">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="steps" aria-label="Progress">
+      <li class="done">1 Verify identity</li>
+      <li class="done">2 Review account</li>
+      <li aria-current="step">3 Choose action</li>
+      <li>4 Promise to pay</li>
+      <li>5 Confirmation</li>
+    </ol>
+
+    <h1>What would you like to do?</h1>
+    <p class="lead">Your outstanding balance is <strong id="cust-balance"></strong>. Choose the option that suits you best.</p>
+
+    <form id="action-form" novalidate>
+      <fieldset class="options" id="action-group" tabindex="-1" aria-describedby="action-error">
+        <legend class="hint">Select one option</legend>
+        <label class="option">
+          <input type="radio" name="action" value="payment-plan.html" data-label="Promise to pay">
+          <span><strong>Make a promise to pay</strong>
+            Tell us how much you will pay and when. This records your commitment; it is not a payment.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="action" value="support.html?reason=payment-plan" data-label="Request a payment-plan discussion">
+          <span><strong>Ask for a payment plan</strong>
+            Need to pay in instalments? A representative will review your request with you.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="action" value="support.html?reason=dispute" data-label="Dispute the balance">
+          <span><strong>I do not agree with my balance</strong>
+            A representative will check your account before you commit to anything.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="action" value="support.html?reason=help" data-label="Speak to a representative">
+          <span><strong>Speak to a representative</strong>
+            Get help from a person if none of the other options fit.</span>
+        </label>
+      </fieldset>
+      <p class="field-error" id="action-error" role="alert"></p>
+
+      <p class="hint">Paying online is not available in this release. A promise to pay tells us when you intend to pay.</p>
+
+      <div class="actions">
+        <button type="submit" class="btn teal">Continue</button>
+        <a class="btn secondary" href="account-summary.html">Back</a>
+      </div>
+    </form>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Choose next action</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Choose next action (choose-action.html)</dd>
+        <dt>Stories:</dt><dd>SR-06, SR-07, SR-11, SR-12, SR-13, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Outstanding balance; options: promise-to-pay, payment-plan discussion, dispute balance, speak to a representative.</dd>
+        <dt>Business rule:</dt><dd>Only Phase 1-supported actions are offered; no automated affordability or eligibility decision (SR-06, SR-11). No online payment option (excluded from Phase 1). An option must be chosen (SR-22).</dd>
+        <dt>Next step:</dt><dd>Promise to pay → Promise to pay screen</dd>
+        <dt>Branch outcome:</dt><dd>Payment-plan discussion, dispute or help → Representative support (SR-11, SR-12, SR-13).</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

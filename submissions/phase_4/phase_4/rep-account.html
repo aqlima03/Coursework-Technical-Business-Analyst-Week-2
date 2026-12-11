@@ -1,0 +1,104 @@
+<!--
+  Screen: Representative client account summary (rep-account.html)
+  Stories: SR-04, SR-05, SR-20, SR-17, SR-13, SR-18, SR-22 (no dedicated representative-lookup story exists in the Phase 3 backlog; see README "Open points")
+  Key data shown: Collected: client account reference. Shown: customer name, account reference, account type, outstanding balance, payment status, payment history (fictional).
+  Business rule: Only a signed-in representative can open this page (SR-20); unauthenticated visits redirect to rep-login.html. The summary uses the same approved balance and status fields as the customer view (SR-04). If data is unavailable or the account is not found, no balance is shown as current (SR-05). Each lookup and view is recorded with the staff ID (SR-17). Format validation gives clear guidance (SR-22).
+  Next step: Look up another client, or Sign out -> rep-login.html
+  Branch outcome: Account not found -> message on this page. Data unavailable (LT-100567) -> error panel, no balance shown. Not signed in -> rep-login.html.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client account lookup | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="rep-account" data-requires="rep">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="rep-account.html" aria-label="Legacy Trust representative account lookup">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery: representative access</span></span>
+      </a>
+      <nav class="header-links" aria-label="Staff">
+        <span>Signed in: <strong id="rep-name"></strong></span>
+        <a href="rep-login.html" id="signout">Sign out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Client account summary</h1>
+    <p class="lead">Enter a client's account reference to view their account summary.</p>
+
+    <div id="error-summary" class="alert error" role="alert" tabindex="-1" hidden></div>
+
+    <form id="lookup-form" class="card narrow" novalidate>
+      <div class="field">
+        <label for="client-ref">Client account reference
+          <span class="hint" id="client-ref-hint">For example, LT-100234.</span>
+        </label>
+        <input type="text" id="client-ref" name="clientRef" autocomplete="off" aria-describedby="client-ref-hint client-ref-error">
+        <p class="field-error" id="client-ref-error"></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn teal">View account summary</button>
+      </div>
+    </form>
+
+    <p class="hint">Demo accounts (fictional): LT-100234 (overdue balance), LT-100567 (data unavailable).</p>
+
+    <div id="result-notfound" class="alert warn" role="alert" hidden>
+      <h2>No matching account</h2>
+      <p>We could not find an account with that reference. Check the reference and try again.</p>
+    </div>
+
+    <div id="result-unavailable" class="alert error" role="alert" hidden>
+      <h2>Account information is unavailable</h2>
+      <p>The account details could not be retrieved, so no balance is shown. The failure has been recorded as a technical incident. Please try again later.</p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="card">
+        <h2>Account details</h2>
+        <dl class="facts">
+          <dt>Customer name</dt><dd id="r-name"></dd>
+          <dt>Account reference</dt><dd id="r-ref"></dd>
+          <dt>Account type</dt><dd id="r-type"></dd>
+          <dt>Outstanding balance</dt><dd class="balance" id="r-balance"></dd>
+          <dt>Payment status</dt><dd><span class="badge overdue" id="r-status"></span></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Recent payment history</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="hint" style="text-align:left;margin-bottom:0.4rem">Fictional example data</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="r-history"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Representative client account summary</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Representative client account summary (rep-account.html)</dd>
+        <dt>Stories:</dt><dd>SR-04, SR-05, SR-20, SR-17, SR-13, SR-18, SR-22 (no dedicated representative-lookup story in the backlog)</dd>
+        <dt>Key data shown:</dt><dd>Collected: account reference. Shown: name, reference, balance, payment status, payment history.</dd>
+        <dt>Business rule:</dt><dd>Signed-in representatives only (SR-20). Same approved balance/status fields as the customer view (SR-04). Unavailable or missing data never shown as a current balance (SR-05). Lookups recorded with staff ID (SR-17).</dd>
+        <dt>Next step:</dt><dd>Look up another client, or Sign out → Representative login</dd>
+        <dt>Branch outcome:</dt><dd>Not found or data unavailable → message on this page. Not signed in → Representative login.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

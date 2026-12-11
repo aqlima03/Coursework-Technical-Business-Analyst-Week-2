@@ -1,0 +1,99 @@
+<!--
+  Screen: Identity verification (verification.html)
+  Stories: SR-01, SR-02, SR-17, SR-22
+  Key data shown: Collected: account reference (format LT-123456) and postcode. Prototype-only demo credentials are shown for testers (fictional data).
+  Business rule: Access continues only when both details match the same customer record (SR-02). A mismatch reveals no account information and gives a neutral outcome (SR-02, SR-03). Required fields and formats are validated first (SR-22). Per the To-Be workflow the customer gets one retry; a second failure creates a Collections verification case. Outcome and timestamp are recorded (SR-02, SR-17).
+  Next step: Verify Identity (success) -> account-summary.html
+  Branch outcome: Failed verification -> verification-failed.html (Exception 1). Pages that need verification redirect back here with a notice (SR-01).
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your identity | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="verification">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=help">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="steps" aria-label="Progress">
+      <li aria-current="step">1 Verify identity</li>
+      <li>2 Review account</li>
+      <li>3 Choose action</li>
+      <li>4 Promise to pay</li>
+      <li>5 Confirmation</li>
+    </ol>
+
+    <h1>Verify your identity</h1>
+    <p class="lead">We need to check it is you before we show any account information.</p>
+
+    <div id="notice" class="alert warn" role="alert" hidden>
+      <h2>Please verify your identity first</h2>
+      <p>You need to confirm who you are before you can see your account or choose an action.</p>
+    </div>
+
+    <div id="error-summary" class="alert error" role="alert" tabindex="-1" hidden></div>
+
+    <form id="verify-form" class="card narrow" novalidate>
+      <div class="field">
+        <label for="account-ref">Account reference
+          <span class="hint" id="account-ref-hint">You can find this on your account letter. For example, LT-123456.</span>
+        </label>
+        <input type="text" id="account-ref" name="accountRef" autocomplete="off" aria-describedby="account-ref-hint account-ref-error">
+        <p class="field-error" id="account-ref-error"></p>
+      </div>
+      <div class="field">
+        <label for="postcode">Postcode
+          <span class="hint" id="postcode-hint">The postcode we hold for your account. For example, AB1 2CD.</span>
+        </label>
+        <input type="text" id="postcode" name="postcode" autocomplete="postal-code" aria-describedby="postcode-hint postcode-error">
+        <p class="field-error" id="postcode-error"></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn teal">Verify Identity</button>
+        <a class="btn secondary" href="index.html">Back</a>
+      </div>
+    </form>
+
+    <aside class="alert info" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Prototype demo data (fictional)</h2>
+      <ul>
+        <li><strong>Successful verification:</strong> LT-100234 and postcode AB1 2CD</li>
+        <li><strong>Failed verification:</strong> any other valid-format details, for example LT-999999 and ZZ1 1ZZ</li>
+        <li><strong>Verified but account data unavailable:</strong> LT-100567 and postcode CD3 4EF</li>
+      </ul>
+    </aside>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Identity verification</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Identity verification (verification.html)</dd>
+        <dt>Stories:</dt><dd>SR-01, SR-02, SR-17, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Collected: account reference and postcode. Verification outcome and timestamp are recorded (see audit panel).</dd>
+        <dt>Business rule:</dt><dd>Access continues only when details match the correct customer record (SR-02); a mismatch reveals no account information. Required-field and format validation with clear messages (SR-22). One retry allowed, per the To-Be workflow.</dd>
+        <dt>Next step:</dt><dd>Verify Identity (success) → Account summary</dd>
+        <dt>Branch outcome:</dt><dd>Failure → Failed verification (Exception 1). Account pages sent here if not verified (SR-01).</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

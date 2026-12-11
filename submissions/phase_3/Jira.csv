@@ -1,0 +1,334 @@
+﻿Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Description,Environment,Watchers,Watchers Id,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Inward issue link (Blocks),Inward issue link (Blocks),Inward issue link (Blocks),Inward issue link (Blocks),Inward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Outward issue link (Blocks),Custom field (Development),Custom field (Issue colour),Custom field (Rank),Custom field (Start date),Custom field (Team),Parent,Parent key,Parent summary,Status category,Status category changed
+Access and verification,KAN-2,10010,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 6:35 PM,09/Dec/26 7:12 PM,09/Dec/26 7:10 PM,,,0,,,,,,,,Secure access and identity checks,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i0001o:,,,,,,To Do,09/Dec/26 6:35 PM
+Account visibility,KAN-3,10011,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:00 PM,09/Dec/26 7:12 PM,,,,0,epic,phase-3,smart-recovery,,,,,Retrieving and displaying account information,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i00021:,,,,,,To Do,09/Dec/26 7:00 PM
+Promise-to-pay / Payment-plan journey,KAN-4,10012,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:00 PM,09/Dec/26 7:12 PM,,,,0,epic,phase-3,smart-recovery,,,,,Capturing commitments and payment-plan requests,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i00026:,,,,,,To Do,09/Dec/26 7:00 PM
+Routing and exception handling,KAN-5,10013,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:01 PM,09/Dec/26 7:13 PM,,,,0,epic,phase-3,smart-recovery,,,,,"Disputes, failed checks and manual referrals",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i0002i:,,,,,,To Do,09/Dec/26 7:01 PM
+Reporting and audit trail,KAN-6,10014,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:04 PM,09/Dec/26 7:13 PM,,,,0,epic,phase-3,smart-recovery,,,,,"Audit records, reporting and oversight",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i0002m:,,,,,,To Do,09/Dec/26 7:04 PM
+Non-functional needs and customer messaging,KAN-7,10015,Access and verification,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:04 PM,09/Dec/26 7:13 PM,,,,0,epic,phase-3,smart-recovery,,,,,"Security, reliability and clear customer messages",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,,,,,,,,,,,,,,,{},,0|i0002x:,,,,,,To Do,09/Dec/26 7:04 PM
+SR-01 – Define secure customer access rules,KAN-8,10016,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:04 PM,09/Dec/26 7:10 PM,,,,0,p-01,p-07,p1,phase-3,smart-recovery,source-sr-01,,"Source backlog ID: SR-01
+User story: As a customer, I want my account information protected by clear access rules, so that only an authorised person can view my debt details.
+Business value: Reduces unauthorised access risk and builds customer trust.
+Source priority: P1
+Epic: Access and verification
+Pain point labels: P-01, P-07
+Source prerequisites: None
+
+Acceptance criteria:
+
+# Access is granted only after approved identity checks succeed.
+# Account information is not visible before verification.
+# Expired or invalid sessions cannot access account data.
+# Access attempts and outcomes are recorded for audit.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,KAN-29,KAN-9,,,,,,,,,,,,,{},,0|i00030:,,,10010,KAN-2,Access and verification,To Do,09/Dec/26 7:04 PM
+SR-17 – Maintain an audit trail of portal activity,KAN-26,10034,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:24 PM,,,,0,p-02,p-06,p1,phase-3,smart-recovery,source-sr-17,,"Source backlog ID: SR-17
+User story: As a manager or compliance reviewer, I want key portal actions and changes recorded, so that I can trace what happened on an account and investigate issues.
+Business value: Improves traceability, oversight and confidence in portal records.
+Source priority: P1
+Epic: Reporting and audit trail
+Pain point labels: P-02, P-06
+Source prerequisites: None
+
+Acceptance criteria:
+
+# Verification, account views, commitments, referrals, errors and confirmations are recorded.
+# Each event includes account/session reference, event type and timestamp.
+# Actor or system is identified where available.
+# Customer portal users cannot change audit records.
+# An approved alternative store is used if the legacy database cannot safely store audit events.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,KAN-10,KAN-12,KAN-16,KAN-17,KAN-18,KAN-19,KAN-20,KAN-21,KAN-23,KAN-24,KAN-25,KAN-27,KAN-28,KAN-22,{},,0|i00035:,,,10014,KAN-6,Reporting and audit trail,To Do,09/Dec/26 7:07 PM
+SR-20 – Protect customer and account data,KAN-29,10037,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:24 PM,,,,0,p-01,p-07,p1,phase-3,smart-recovery,source-sr-20,,"Source backlog ID: SR-20
+User story: As a customer, I want my personal and account information handled securely, so that I can use the portal with confidence.
+Business value: Reduces security and compliance risk.
+Source priority: P1
+Epic: Non-functional needs and customer messaging
+Pain point labels: P-01, P-07
+Source prerequisites: SR-01
+
+Acceptance criteria:
+
+# Customers can access only their own verified information.
+# Data is protected in transit and at rest under approved standards.
+# Operational and audit information is restricted to authorised roles.
+# Sensitive information is not exposed in errors or unauthorised sessions.
+# Security and data protection approval is recorded before release.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-8,,,,,KAN-11,KAN-16,KAN-21,KAN-23,KAN-27,,,,,,,,,,{},,0|i00037:,,,10015,KAN-7,Non-functional needs and customer messaging,To Do,09/Dec/26 7:07 PM
+SR-22 – Use clear and accessible customer messages,KAN-30,10038,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:24 PM,,,,0,p-04,p-07,p1,phase-3,smart-recovery,source-sr-22,,"Source backlog ID: SR-22
+User story: As a customer, I want portal instructions and messages to be clear and accessible, so that I can complete the journey or understand how to get help.
+Business value: Reduces abandonment and support demand caused by confusing messages.
+Source priority: P1
+Epic: Non-functional needs and customer messaging
+Pain point labels: P-04, P-07
+Source prerequisites: None
+
+Acceptance criteria:
+
+# Each step explains what information is needed.
+# Error messages explain how to proceed.
+# Confirmation distinguishes a promise from a received payment.
+# Content meets agreed mobile and accessibility standards.
+# Alternative contact instructions appear on relevant exception paths.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,,,,,,KAN-10,KAN-12,KAN-13,KAN-17,KAN-19,KAN-20,,,,,,,,,{},,0|i00038:,,,10015,KAN-7,Non-functional needs and customer messaging,To Do,09/Dec/26 7:07 PM
+SR-02 – Verify customer identity,KAN-9,10017,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:10 PM,,,,0,p-01,p1,phase-3,smart-recovery,source-sr-02,,,"Source backlog ID: SR-02
+User story: As a customer, I want to verify my identity before viewing my account, so that I can access my information securely without contacting a representative for routine enquiries.
+Business value: Enables self-service while protecting customer data.
+Source priority: P1
+Epic: Access and verification
+Pain point labels: P-01
+Source prerequisites: SR-01
+
+Acceptance criteria:
+
+# Customer provides the approved verification details.
+# Access continues only when details match the correct customer record.
+# A mismatch does not reveal account information.
+# Verification outcome and timestamp are recorded.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-8,,,,,KAN-10,KAN-11,KAN-20,,,,,,,,,,,,{},,0|i0003a:,,,10010,KAN-2,Access and verification,To Do,09/Dec/26 7:06 PM
+SR-03 – Handle failed identity verification,KAN-10,10018,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-03,,"Source backlog ID: SR-03
+User story: As a customer who cannot pass identity verification, I want a clear explanation and a safe alternative contact route, so that I know how to get help without accessing the wrong account.
+Business value: Prevents incorrect account access and reduces confusion.
+Source priority: P1
+Epic: Access and verification
+Pain point labels: P-05, P-07
+Source prerequisites: SR-02, SR-17, SR-22
+
+Acceptance criteria:
+
+# Failed verification blocks access to account information and commitment submission.
+# Customer sees a neutral error message.
+# Message provides the approved representative contact route.
+# Failed attempt is recorded.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-9,KAN-26,KAN-30,,,,,,,,,,,,,,,,,{},,0|i0003c:,,,10010,KAN-2,Access and verification,To Do,09/Dec/26 7:06 PM
+SR-04 – Retrieve and display account summary,KAN-11,10019,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:09 PM,,,,0,p-01,p1,phase-3,smart-recovery,source-sr-04,,,"Source backlog ID: SR-04
+User story: As a verified customer, I want to see my outstanding balance and relevant account details in one place, so that I can understand what I owe without repeated checks across records.
+Business value: Supports self-service and reduces fragmented information checks.
+Source priority: P1
+Epic: Account visibility
+Pain point labels: P-01
+Source prerequisites: SR-02, SR-20
+
+Acceptance criteria:
+
+# Only verified customers can see their account summary.
+# Summary displays approved balance and account status fields.
+# Account reference is clear.
+# Unavailable or unverified values are not presented as current.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-9,KAN-29,,,,KAN-12,KAN-13,KAN-14,KAN-16,KAN-18,KAN-19,KAN-23,,,,,,,,{},,0|i0003l:,,,10011,KAN-3,Account visibility,To Do,09/Dec/26 7:06 PM
+SR-05 – Handle unavailable or incomplete account data,KAN-12,10020,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-01,p-04,p1,phase-3,smart-recovery,source-sr-05,,"Source backlog ID: SR-05
+User story: As a customer, I want to be told when my account information cannot be retrieved, so that I do not act on incomplete or misleading information.
+Business value: Reduces incorrect commitments and protects trust.
+Source priority: P1
+Epic: Account visibility
+Pain point labels: P-01, P-04
+Source prerequisites: SR-04, SR-17, SR-22
+
+Acceptance criteria:
+
+# Failed lookup or missing required fields prevents commitment submission.
+# Customer sees a clear error and alternative contact route.
+# Failure is recorded with a timestamp.
+# Incomplete data is not presented as a confirmed balance.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-26,KAN-30,,,,,,,,,,,,,,,,,{},,0|i0003m:,,,10011,KAN-3,Account visibility,To Do,09/Dec/26 7:06 PM
+SR-06 – Present available customer next steps,KAN-13,10021,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-06,,"Source backlog ID: SR-06
+User story: As a verified customer, I want to understand the actions I can take on my account, so that I can choose an appropriate next step or ask for help.
+Business value: Makes self-service easier and reduces avoidable contact.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-05, P-07
+Source prerequisites: SR-04, SR-22
+
+Acceptance criteria:
+
+# Only Phase 1-supported actions are presented.
+# Customer can choose promise-to-pay, request a payment-plan discussion or seek help.
+# No automated affordability or eligibility decision is made.
+# Each choice leads to the relevant journey.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-30,,,,KAN-14,KAN-18,,,,,,,,,,,,,{},,0|i0003u:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:06 PM
+SR-07 – Capture promise-to-pay details,KAN-14,10022,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-03,p-04,p1,phase-3,smart-recovery,source-sr-07,,"Source backlog ID: SR-07
+User story: As a verified customer, I want to submit the amount and date I intend to pay, so that the collections team can see my commitment and take the next action.
+Business value: Captures commitments consistently and supports reliable follow-up.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-03, P-04
+Source prerequisites: SR-04, SR-06
+
+Acceptance criteria:
+
+# Customer can enter the required amount and intended payment date.
+# Customer can review details before submitting.
+# Submission is linked to the verified account.
+# Portal distinguishes a promise from a payment received.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-13,,,,KAN-15,,,,,,,,,,,,,,{},,0|i00049:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:06 PM
+SR-08 – Validate promise-to-pay submission,KAN-15,10023,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-03,p1,phase-3,smart-recovery,source-sr-08,,,"Source backlog ID: SR-08
+User story: As a customer submitting a promise-to-pay, I want errors identified before submission, so that I can correct missing or invalid details.
+Business value: Improves data quality and reduces manual correction.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-03
+Source prerequisites: SR-07
+
+Acceptance criteria:
+
+# Required fields cannot be left blank.
+# Amount and date meet agreed business rules.
+# Invalid entries have clear correction guidance.
+# Failed validation does not create a commitment.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-14,,,,,KAN-16,,,,,,,,,,,,,,{},,0|i0004g:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:06 PM
+SR-09 – Record commitment against the correct account,KAN-16,10024,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:09 PM,,,,0,p-02,p-03,p1,phase-3,smart-recovery,source-sr-09,,"Source backlog ID: SR-09
+User story: As a collections representative, I want each submitted promise-to-pay linked to the correct customer account, so that I can act on an accurate commitment without re-keying information.
+Business value: Reduces manual re-entry and improves follow-up reliability.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-02, P-03
+Source prerequisites: SR-04, SR-08, SR-17, SR-20
+
+Acceptance criteria:
+
+# Commitment is saved only against the verified account.
+# Record contains approved fields and submission timestamp.
+# Failed save does not produce a success confirmation.
+# Failed write-back is visible to the agreed support process.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-15,KAN-26,KAN-29,,KAN-17,KAN-23,KAN-27,,,,,,,,,,,,{},,0|i0004u:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:06 PM
+SR-10 – Confirm that a promise has been recorded,KAN-17,10025,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-04,p1,phase-3,smart-recovery,source-sr-10,,,"Source backlog ID: SR-10
+User story: As a customer, I want confirmation that my promise-to-pay was recorded, so that I know my commitment was received without mistaking it for a payment receipt.
+Business value: Reduces confusion between promises and payments.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-04
+Source prerequisites: SR-09, SR-17, SR-22
+
+Acceptance criteria:
+
+# Confirmation appears only after successful recording.
+# Message says the promise was recorded, not that payment was received.
+# Key commitment details are shown.
+# Confirmation event is recorded.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-16,KAN-26,KAN-30,,,,,,,,,,,,,,,,,{},,0|i00050:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:06 PM
+SR-11 – Capture payment-plan request for manual assessment,KAN-18,10026,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:06 PM,09/Dec/26 7:08 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-11,,"Source backlog ID: SR-11
+User story: As a customer who needs a payment plan, I want to submit a request for a representative to review, so that my circumstances can be considered by a person.
+Business value: Provides a route for customers who need more support.
+Source priority: P1
+Epic: Promise-to-pay / Payment-plan journey
+Pain point labels: P-05, P-07
+Source prerequisites: SR-04, SR-06, SR-17, SR-18
+
+Acceptance criteria:
+
+# Customer can request a payment-plan discussion.
+# Request is linked to the verified account.
+# Customer is told a representative must review it.
+# No automated affordability or eligibility decision is made.
+# Request is recorded for manual follow-up.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-13,KAN-26,KAN-22,,,,,,,,,,,,,,,,{},,0|i0005d:,,,10012,KAN-4,Promise-to-pay / Payment-plan journey,To Do,09/Dec/26 7:07 PM
+SR-12 – Refer disputed balances for manual review,KAN-19,10027,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-12,,"Source backlog ID: SR-12
+User story: As a customer disputing the balance shown, I want my concern passed to a representative, so that the account can be checked before I make a commitment.
+Business value: Prevents commitments against disputed balances.
+Source priority: P1
+Epic: Routing and exception handling
+Pain point labels: P-05, P-07
+Source prerequisites: SR-04, SR-17, SR-18, SR-22
+
+Acceptance criteria:
+
+# Customer can identify a disputed balance.
+# Promise-to-pay submission stops.
+# Referral includes account reference, balance context, reason and timestamp where available.
+# Customer receives confirmation of manual review.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-26,KAN-22,KAN-30,,KAN-27,,,,,,,,,,,,,,{},,0|i0005i:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-13 – Provide a manual help route,KAN-20,10028,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-13,,"Source backlog ID: SR-13
+User story: As a customer who cannot complete the portal journey, I want to request help from a representative, so that I can continue without being forced through an unsuitable self-service process.
+Business value: Reduces abandonment and supports adoption.
+Source priority: P1
+Epic: Routing and exception handling
+Pain point labels: P-05, P-07
+Source prerequisites: SR-02, SR-17, SR-18, SR-22
+
+Acceptance criteria:
+
+# Approved help route is available during the journey.
+# Verified account reference is retained where available.
+# Request records journey stage and reason where supplied.
+# Customer is told what happens next.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-9,KAN-26,KAN-22,KAN-30,,,,,,,,,,,,,,,,{},,0|i0005u:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-14 – Escalate legal or compliance concerns,KAN-21,10029,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-05,p-07,p1,phase-3,smart-recovery,source-sr-14,,"Source backlog ID: SR-14
+User story: As a collections representative, I want legal or compliance concerns identified in a portal referral, so that these cases receive appropriate human review before further action.
+Business value: Protects customers and the organisation from inappropriate handling.
+Source priority: P1
+Epic: Routing and exception handling
+Pain point labels: P-05, P-07
+Source prerequisites: SR-17, SR-18, SR-20
+
+Acceptance criteria:
+
+# Legal or compliance concern can be recorded.
+# Case leaves the standard self-service completion path.
+# Referral retains account reference, concern category, context and timestamp.
+# Case is marked as awaiting the agreed review.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-26,KAN-22,KAN-29,,,KAN-28,,,,,,,,,,,,,,{},,0|i0005y:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-18 – Manual referral & representative hand-off routing (Reference item),KAN-22,10030,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-02,p-05,p-07,p1,phase-3,smart-recovery,source-sr-18,"Source backlog ID: SR-18
+User story: As a collections representative or customer, I want manual referrals and hand-offs routed consistently with full context, so that human review happens cleanly across payment plans, disputes, help requests, escalations, and manager reviews.
+Business value: Provides the hand-off/referral reference cited by SR-11, SR-12, SR-13, SR-14, SR-15, SR-23, and Step 6.
+Source priority: P1
+Epic: Routing and exception handling
+Pain point labels: P-02, P-05, P-07
+Source prerequisites: SR-17
+
+Acceptance criteria:
+
+# Confirm whether SR-18 is kept as a standalone hand-off story in Jira alongside SR-11 through SR-14.
+# Preserve account reference, referral reason/category, journey context, and hand-off state.
+
+SOURCE NOTE: Reference/placeholder item. The source explicitly flags its standalone scope for confirmation.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-26,,,,,KAN-18,KAN-19,KAN-20,KAN-21,KAN-24,KAN-28,,,,,,,,,{},,0|i00069:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-21 – Handle integration delays and service interruptions,KAN-23,10031,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-03,p-04,p1,phase-3,smart-recovery,source-sr-21,,"Source backlog ID: SR-21
+User story: As a customer, I want the portal to respond clearly when the legacy system is slow or unavailable, so that I do not submit incomplete information or assume an action succeeded.
+Business value: Reduces failed submissions, duplicate attempts and support contacts.
+Source priority: P1
+Epic: Non-functional needs and customer messaging
+Pain point labels: P-03, P-04
+Source prerequisites: SR-04, SR-09, SR-17, SR-20
+
+Acceptance criteria:
+
+# Portal does not confirm a commitment while saving is pending or failed.
+# Service interruption produces a clear message and alternative contact route.
+# Retrying does not create duplicate commitment records.
+# Integration failures are logged.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-11,KAN-16,KAN-26,KAN-29,,,,,,,,,,,,,,,,{},,0|i0006c:,,,10015,KAN-7,Non-functional needs and customer messaging,To Do,09/Dec/26 7:07 PM
+SR-15 – Record manager intervention requests,KAN-24,10032,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-02,p-06,p2,phase-3,smart-recovery,source-sr-15,,"Source backlog ID: SR-15
+User story: As a team leader, I want manager intervention requests and their context recorded, so that I can review cases needing oversight.
+Business value: Improves visibility of cases needing management attention.
+Source priority: P2
+Epic: Routing and exception handling
+Pain point labels: P-02, P-06
+Source prerequisites: SR-17, SR-18
+
+Acceptance criteria:
+
+# Manager review request is linked to the correct account or referral.
+# Reason, context and timestamp are included.
+# Request remains awaiting review until an outcome is recorded.
+# Manager outcome is retained.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-26,KAN-22,,,,KAN-28,,,,,,,,,,,,,,{},,0|i0006m:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-16 – Record abandoned portal sessions,KAN-25,10033,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-06,p2,phase-3,smart-recovery,source-sr-16,,,"Source backlog ID: SR-16
+User story: As a collections manager, I want incomplete portal sessions recorded without creating a commitment, so that I can understand where customers leave the journey.
+Business value: Provides visibility of adoption friction without creating false commitments.
+Source priority: P2
+Epic: Routing and exception handling
+Pain point labels: P-06
+Source prerequisites: SR-17, SR-19
+
+Acceptance criteria:
+
+# Abandoned sessions are identified using an agreed rule.
+# No commitment is created unless submission succeeds.
+# Last completed journey step and timestamp are recorded where available.
+# Abandonment data is available for reporting.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-26,KAN-27,,,,KAN-27,,,,,,,,,,,,,,{},,0|i0006o:,,,10013,KAN-5,Routing and exception handling,To Do,09/Dec/26 7:07 PM
+SR-19 – Provide basic portal and commitment reporting,KAN-27,10035,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-04,p-06,p2,phase-3,smart-recovery,source-sr-19,,"Source backlog ID: SR-19
+User story: As a collections manager, I want a basic view of portal usage, commitments and exceptions, so that I can monitor adoption and understand operational outcomes.
+Business value: Improves management visibility and supports measurement of the business case.
+Source priority: P2
+Epic: Reporting and audit trail
+Pain point labels: P-04, P-06
+Source prerequisites: SR-09, SR-12, SR-16, SR-17, SR-20
+
+Acceptance criteria:
+
+# Report distinguishes sessions, commitments, referrals, failed verification, errors and abandoned sessions.
+# Promise-to-pay is not counted as payment received.
+# Measures use agreed definitions and reporting periods.
+# Data can be traced to event records.
+# Reporting does not exceed agreed legacy database performance limits.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-16,KAN-19,KAN-25,KAN-26,KAN-29,KAN-25,KAN-28,,,,,,,,,,,,,{},,0|i0006y:,,,10014,KAN-6,Reporting and audit trail,To Do,09/Dec/26 7:07 PM
+SR-23 – Track outcomes of manual referrals,KAN-28,10036,Story,To Do,KAN,Smart Recovery,software,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,Medium,,,,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,09/Dec/26 7:07 PM,09/Dec/26 7:09 PM,,,,0,p-02,p-06,p2,phase-3,smart-recovery,source-sr-23,,"Source backlog ID: SR-23
+User story: As a collections manager, I want the outcome of each manual referral recorded, so that I can see whether exceptions were reviewed and what action followed.
+Business value: Improves oversight of exception handling and consistent follow-up.
+Source priority: P2
+Epic: Reporting and audit trail
+Pain point labels: P-02, P-06
+Source prerequisites: SR-14, SR-15, SR-17, SR-18, SR-19
+
+Acceptance criteria:
+
+# Referral can be marked awaiting review, under review or completed.
+# Review outcome and timestamp are recorded.
+# Original context and account reference are retained.
+# Referral outcomes appear in basic management reporting.",,aqlima,712020:905a724d-1aba-4a20-bcd1-3899f3147ab2,,,,,,,,,KAN-21,KAN-24,KAN-26,KAN-22,KAN-27,,,,,,,,,,,,,,,{},,0|i00076:,,,10014,KAN-6,Reporting and audit trail,To Do,09/Dec/26 7:07 PM

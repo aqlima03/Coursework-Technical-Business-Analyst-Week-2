@@ -1,0 +1,65 @@
+<!--
+  Screen: Landing page (index.html)
+  Stories: SR-01, SR-20, SR-22
+  Key data shown: Legacy Trust branding; Smart-Recovery portal heading; short explanation of the portal; privacy and security reassurance. No customer data is shown or collected.
+  Business rule: Account information is not visible before verification (SR-01); the page explains what the customer needs to proceed and how data is protected (SR-20, SR-22). Starting a visit clears any earlier demo session.
+  Next step: Start button -> verification.html
+  Branch outcome: None on this screen. Footer link for staff -> rep-login.html (representative route). A "speak to a representative" help route is available from the header (SR-13) -> support.html?reason=help
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Recovery | Legacy Trust</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="index">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help">
+        <a href="support.html?reason=help">Need help? Speak to a representative</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Smart-Recovery portal</h1>
+      <p class="lead">Check what you owe and tell us how you plan to pay, online and in a few minutes, without needing to call us.</p>
+      <p>You will be asked to confirm who you are. Then you can see your account, make a promise to pay, or ask a representative for help.</p>
+      <div class="actions">
+        <a class="btn teal" id="start-btn" href="verification.html">Start</a>
+      </div>
+    </section>
+
+    <section class="reassure" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Your information is protected</h2>
+      <p>We only show account information after you have confirmed your identity, and you can only see your own details. If anything goes wrong, we will tell you clearly and give you a way to speak to a person.</p>
+    </section>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Landing page</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Landing page (index.html)</dd>
+        <dt>Stories:</dt><dd>SR-01, SR-20, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Legacy Trust branding, portal heading, explanation, privacy/security reassurance. No customer data.</dd>
+        <dt>Business rule:</dt><dd>Account information is not visible before verification (SR-01). Messages explain what is needed next (SR-22).</dd>
+        <dt>Next step:</dt><dd>Start button → Identity verification</dd>
+        <dt>Branch outcome:</dt><dd>None. Help route in the header → Representative support (SR-13). Footer staff link → Representative login.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.
+      <br><a href="rep-login.html">Legacy Trust representative sign-in</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!--
+  Screen: Representative / unsupported case (support.html)
+  Stories: SR-13, SR-18, SR-11, SR-12, SR-03, SR-05, SR-08, SR-21, SR-17, SR-22
+  Key data shown: Referral reason, referral outcome, destination queue, fictional referral reference, account reference (verified customers only), next steps. The content changes with ?reason=verification | dispute | payment-plan | validation | data | help.
+  Business rule: Cases that cannot be handled automatically are handed to a representative with their reason and context retained (SR-13, SR-18). A disputed balance stops promise-to-pay (SR-12). Payment-plan requests are reviewed by a person with no automated decision (SR-11). Failed verification shows no account data (SR-03). Unavailable data and invalid submissions are recorded (SR-05, SR-08, SR-21). The referral is recorded (SR-17). Customer is told what happens next (SR-13, SR-22).
+  Next step: Back to account summary (verified customers) or identity verification; or Exit -> index.html
+  Branch outcome: This is the destination of Exception 1 (failed verification) and Exception 2 (ineligible payment arrangement), plus the dispute, payment-plan, data-unavailable and help routes.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Representative support | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="support">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Exit">
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="alert warn" role="status">
+      <h1 id="support-title">A representative will help you</h1>
+      <p>This request needs additional support, so we are passing it to a Legacy Trust representative rather than handling it automatically.</p>
+    </div>
+
+    <section class="card">
+      <h2>Why you have been referred</h2>
+      <dl class="facts">
+        <dt>Reason for referral</dt><dd id="support-reason"></dd>
+        <dt>What this means</dt><dd id="support-outcome"></dd>
+        <dt>Referred to</dt><dd id="support-queue"></dd>
+        <dt>Referral reference</dt><dd id="support-ref"></dd>
+        <dt id="support-account-label">Account reference</dt><dd id="support-account"></dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Next steps</h2>
+      <p>You will be directed to a Legacy Trust representative, who will have the details above so you do not need to explain again.</p>
+      <ol id="support-steps"></ol>
+      <div class="actions">
+        <a class="btn teal" id="back-link" href="verification.html">Back to account summary</a>
+        <a class="btn secondary" href="index.html" data-exit>Exit</a>
+      </div>
+    </section>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Representative / unsupported case</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Representative / unsupported case (support.html)</dd>
+        <dt>Stories:</dt><dd>SR-13, SR-18, SR-11, SR-12, SR-03, SR-05, SR-08, SR-21, SR-17, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Referral reason, outcome, queue, fictional referral reference, account reference (verified customers only), next steps.</dd>
+        <dt>Business rule:</dt><dd>Context is retained for hand-off (SR-13, SR-18). Dispute stops promise-to-pay (SR-12). Payment plans are manually assessed (SR-11). No account data after failed verification (SR-03). Referral recorded (SR-17).</dd>
+        <dt>Next step:</dt><dd>Back to account summary / identity verification, or Exit</dd>
+        <dt>Branch outcome:</dt><dd>Destination of Exception 1 (failed verification) and Exception 2 (ineligible payment arrangement), plus dispute, payment-plan, data-unavailable and help routes.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!--
+  Screen: Representative login (rep-login.html)
+  Stories: SR-20, SR-17, SR-22 (no dedicated representative-login story exists in the Phase 3 backlog; see README "Open points")
+  Key data shown: Collected: staff ID and password. Prototype-only demo credentials (fictional). No customer data.
+  Business rule: Operational information is restricted to authorised roles (SR-20), so client account information is only reachable after a representative signs in. Required fields are validated with clear messages and the failure message is neutral (SR-22). Sign-in outcomes are recorded (SR-17). Customer verification is not used for staff.
+  Next step: Sign in (success) -> rep-account.html
+  Branch outcome: Failed sign-in -> error on this page, try again. Staff pages opened without signing in redirect here with a notice. Customer route -> index.html
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Representative sign-in | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="rep-login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="rep-login.html" aria-label="Legacy Trust representative sign-in">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery: representative access</span></span>
+      </a>
+      <nav class="header-links" aria-label="Navigation">
+        <a href="index.html">Customer portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Representative sign-in</h1>
+    <p class="lead">For Legacy Trust collections representatives only. Sign in to look up a client's account summary.</p>
+
+    <div id="notice" class="alert warn" role="alert" hidden>
+      <h2>Please sign in first</h2>
+      <p>You need to sign in as a representative before you can view client accounts.</p>
+    </div>
+
+    <div id="error-summary" class="alert error" role="alert" tabindex="-1" hidden></div>
+
+    <form id="rep-login-form" class="card narrow" novalidate>
+      <div class="field">
+        <label for="staff-id">Staff ID
+          <span class="hint" id="staff-id-hint">For example, REP-001.</span>
+        </label>
+        <input type="text" id="staff-id" name="staffId" autocomplete="username" aria-describedby="staff-id-hint staff-id-error">
+        <p class="field-error" id="staff-id-error"></p>
+      </div>
+      <div class="field">
+        <label for="staff-password">Password</label>
+        <input type="password" id="staff-password" name="password" autocomplete="current-password" aria-describedby="staff-password-error">
+        <p class="field-error" id="staff-password-error"></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn teal">Sign in</button>
+        <a class="btn secondary" href="index.html">Back to customer portal</a>
+      </div>
+    </form>
+
+    <aside class="alert info" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Prototype demo credentials (fictional)</h2>
+      <ul>
+        <li><strong>Staff ID:</strong> REP-001</li>
+        <li><strong>Password:</strong> Recover#1</li>
+      </ul>
+      <p>This is a simulation. No real authentication takes place.</p>
+    </aside>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Representative login</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Representative login (rep-login.html)</dd>
+        <dt>Stories:</dt><dd>SR-20, SR-17, SR-22 (no dedicated representative-login story in the backlog)</dd>
+        <dt>Key data shown:</dt><dd>Collected: staff ID and password. Demo credentials shown for testers only. No customer data.</dd>
+        <dt>Business rule:</dt><dd>Operational information is restricted to authorised roles (SR-20). Required-field validation and a neutral failure message (SR-22). Outcomes recorded (SR-17).</dd>
+        <dt>Next step:</dt><dd>Sign in (success) → Representative account lookup</dd>
+        <dt>Branch outcome:</dt><dd>Failed sign-in → error and retry. Unauthenticated access to staff pages → this page.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>

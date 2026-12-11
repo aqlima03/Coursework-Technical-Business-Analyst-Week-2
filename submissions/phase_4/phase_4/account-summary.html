@@ -1,0 +1,109 @@
+<!--
+  Screen: Account summary (account-summary.html)
+  Stories: SR-04, SR-05, SR-21, SR-01, SR-20, SR-17, SR-22
+  Key data shown: Customer name, account reference, account type, outstanding balance, payment status, recent payment history, plain-English explanation of the customer's position. All fictional.
+  Business rule: Only verified customers can see the summary (SR-04, SR-01); unverified visitors are redirected to verification. Balance and status come from the approved fields (SR-04). If the account lookup fails, no balance is shown as current, promise-to-pay is blocked, an error and an alternative contact route are given, and the failure is recorded (SR-05, SR-21). The view is recorded (SR-17).
+  Next step: Continue -> choose-action.html
+  Branch outcome: Account data unavailable (demo account LT-100567) -> error panel with route to support.html?reason=data. Not verified -> verification.html.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account summary | Legacy Trust Smart-Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body data-page="account-summary" data-requires="verified">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html" aria-label="Legacy Trust Smart-Recovery home">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text"><strong>Legacy Trust</strong><span>Smart-Recovery portal</span></span>
+      </a>
+      <nav class="header-links" aria-label="Help and exit">
+        <a href="support.html?reason=help">Speak to a representative</a>
+        <a href="index.html" data-exit>Exit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="steps" aria-label="Progress">
+      <li class="done">1 Verify identity</li>
+      <li aria-current="step">2 Review account</li>
+      <li>3 Choose action</li>
+      <li>4 Promise to pay</li>
+      <li>5 Confirmation</li>
+    </ol>
+
+    <h1>Your account summary</h1>
+
+    <div id="summary-unavailable" hidden>
+      <div class="alert error" role="alert">
+        <h2>We cannot show your account information right now</h2>
+        <p>We could not retrieve your account details, so we are not showing a balance in case it is out of date. You have not been asked to pay or promise anything.</p>
+      </div>
+      <div class="card">
+        <p>Please speak to a Legacy Trust representative, or try the portal again later.</p>
+        <div class="actions">
+          <a class="btn teal" href="support.html?reason=data">Speak to a representative</a>
+          <a class="btn secondary" href="index.html" data-exit>Exit</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="summary-content">
+      <div class="card">
+        <h2>Account details</h2>
+        <dl class="facts">
+          <dt>Customer name</dt><dd id="cust-name"></dd>
+          <dt>Account reference</dt><dd id="cust-ref"></dd>
+          <dt>Account type</dt><dd id="cust-type"></dd>
+          <dt>Outstanding balance</dt><dd class="balance" id="cust-balance"></dd>
+          <dt>Payment status</dt><dd><span class="badge overdue" id="cust-status"></span></dd>
+        </dl>
+      </div>
+
+      <div class="alert info">
+        <h2>Where you are now</h2>
+        <p id="position"></p>
+      </div>
+
+      <div class="card">
+        <h2>Recent payment history</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="hint" style="text-align:left;margin-bottom:0.4rem">Fictional example data</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn teal" href="choose-action.html">Continue</a>
+        <a class="btn secondary" href="support.html?reason=help">I need help</a>
+      </div>
+    </div>
+
+    <details class="annotation">
+      <summary>Prototype annotation: Account summary</summary>
+      <dl>
+        <dt>Screen:</dt><dd>Account summary (account-summary.html)</dd>
+        <dt>Stories:</dt><dd>SR-04, SR-05, SR-21, SR-01, SR-20, SR-17, SR-22</dd>
+        <dt>Key data shown:</dt><dd>Customer name, account reference, outstanding balance, payment status, payment history, explanation of current position.</dd>
+        <dt>Business rule:</dt><dd>Visible only after successful verification (SR-04, SR-01). Unavailable data is never presented as a current balance and blocks commitment (SR-05, SR-21). Account view recorded (SR-17).</dd>
+        <dt>Next step:</dt><dd>Continue → Choose next action</dd>
+        <dt>Branch outcome:</dt><dd>Data unavailable (demo account LT-100567) → error and Representative support. Unverified → Identity verification.</dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Legacy Trust Smart-Recovery: coursework prototype. All customer data shown is fictional. No real authentication or payments.</div>
+  </footer>
+</body>
+</html>
