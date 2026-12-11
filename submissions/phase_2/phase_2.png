@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:definitions xmlns:ns0="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:ns1="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:ns2="http://www.omg.org/spec/DD/20100524/DC" xmlns:ns3="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SR_v3" targetNamespace="https://smart-recovery.example/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0">
+  <ns0:collaboration id="Collaboration_SR_v3">
+    <ns0:participant id="Participant_SR" name="Smart-Recovery To-Be" processRef="Process_SR_v3" />
+  </ns0:collaboration>
+  <ns0:process id="Process_SR_v3" name="Smart-Recovery To-Be - retry, owned hand-offs and audit" isExecutable="false">
+    <ns0:laneSet id="LaneSet_SR_v3">
+      <ns0:lane id="Lane_Rep" name="Collections Representative">
+        <ns0:flowNodeRef>ReturnTriage</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditRep</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ResolveInvalid</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ResolveWriteIncident</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ReviewDecision</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ComplianceReview</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ResolveDB</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ManagerReview</ns0:flowNodeRef>
+        <ns0:flowNodeRef>GeneralReview</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndRep</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndInvalid</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ResolveID</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndID</ns0:flowNodeRef>
+        <ns0:flowNodeRef>RepTriage</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndWriteIncident</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndDB</ns0:flowNodeRef>
+        <ns0:flowNodeRef>RouteCase</ns0:flowNodeRef>
+      </ns0:lane>
+      <ns0:lane id="Lane_Portal" name="Portal">
+        <ns0:flowNodeRef>OpenDB</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditWriteFail</ns0:flowNodeRef>
+        <ns0:flowNodeRef>OpenWriteIncident</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditAbandon</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndAbandon</ns0:flowNodeRef>
+        <ns0:flowNodeRef>CheckIdentity</ns0:flowNodeRef>
+        <ns0:flowNodeRef>IdentityOK</ns0:flowNodeRef>
+        <ns0:flowNodeRef>GetAccount</ns0:flowNodeRef>
+        <ns0:flowNodeRef>IdentityRetry</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditIDFail</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditDB</ns0:flowNodeRef>
+        <ns0:flowNodeRef>CustomerAction</ns0:flowNodeRef>
+        <ns0:flowNodeRef>DBOK</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditReferral</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ValidatePromise</ns0:flowNodeRef>
+        <ns0:flowNodeRef>PromiseOK</ns0:flowNodeRef>
+        <ns0:flowNodeRef>PromiseRetry</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditInvalid</ns0:flowNodeRef>
+        <ns0:flowNodeRef>OpenInvalid</ns0:flowNodeRef>
+        <ns0:flowNodeRef>WritePromise</ns0:flowNodeRef>
+        <ns0:flowNodeRef>WriteOK</ns0:flowNodeRef>
+        <ns0:flowNodeRef>DisputeReview</ns0:flowNodeRef>
+        <ns0:flowNodeRef>AuditSuccess</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ConfirmPromise</ns0:flowNodeRef>
+        <ns0:flowNodeRef>OpenIDCase</ns0:flowNodeRef>
+        <ns0:flowNodeRef>CreateReferral</ns0:flowNodeRef>
+      </ns0:lane>
+      <ns0:lane id="Lane_Customer" name="Customer">
+        <ns0:flowNodeRef>CorrectIdentity</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Abandon</ns0:flowNodeRef>
+        <ns0:flowNodeRef>ReviewAccount</ns0:flowNodeRef>
+        <ns0:flowNodeRef>Start</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EnterIdentity</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EnterPromise</ns0:flowNodeRef>
+        <ns0:flowNodeRef>RequestHelp</ns0:flowNodeRef>
+        <ns0:flowNodeRef>CorrectPromise</ns0:flowNodeRef>
+        <ns0:flowNodeRef>EndSuccess</ns0:flowNodeRef>
+      </ns0:lane>
+    </ns0:laneSet>
+    <ns0:userTask id="CorrectIdentity" name="Correct details and retry (one retry)">
+      <ns0:incoming>F05_retry</ns0:incoming>
+      <ns0:outgoing>F06_retry</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:serviceTask id="OpenDB" name="Create technical incident - database access owner TBC">
+      <ns0:incoming>F13</ns0:incoming>
+      <ns0:outgoing>F14</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:userTask id="Abandon" name="Customer abandons session / portal detects exit">
+      <ns0:incoming>F17_abandon</ns0:incoming>
+      <ns0:outgoing>F18</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:serviceTask id="AuditWriteFail" name="Audit failed write-back">
+      <ns0:incoming>F40_no</ns0:incoming>
+      <ns0:outgoing>F41</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="OpenWriteIncident" name="Create technical incident - database access owner TBC">
+      <ns0:incoming>F41</ns0:incoming>
+      <ns0:outgoing>F42</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:userTask id="ReturnTriage" name="Return misclassified case to triage with reason and preserved history">
+      <ns0:incoming>F52_return</ns0:incoming>
+      <ns0:outgoing>F53</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:serviceTask id="AuditRep" name="Audit assigned owner, category, decision and next action">
+      <ns0:incoming>F54_complete</ns0:incoming>
+      <ns0:outgoing>F55</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:userTask id="ReviewAccount" name="Review account summary">
+      <ns0:incoming>F12_yes</ns0:incoming>
+      <ns0:outgoing>F16</ns0:outgoing>
+      <ns0:outgoing>F17_abandon</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:sequenceFlow id="F01" sourceRef="Start" targetRef="EnterIdentity" />
+    <ns0:sequenceFlow id="F02" sourceRef="EnterIdentity" targetRef="CheckIdentity" />
+    <ns0:sequenceFlow id="F06_retry" sourceRef="CorrectIdentity" targetRef="CheckIdentity" />
+    <ns0:sequenceFlow id="F08" sourceRef="AuditIDFail" targetRef="AuditDB" />
+    <ns0:sequenceFlow id="F09" sourceRef="OpenIDCase" targetRef="ResolveID" />
+    <ns0:sequenceFlow id="F10" sourceRef="ResolveID" targetRef="EndID" />
+    <ns0:sequenceFlow id="F11" sourceRef="GetAccount" targetRef="DBOK" />
+    <ns0:sequenceFlow id="F12_yes" name="Available" sourceRef="DBOK" targetRef="ReviewAccount" />
+    <ns0:sequenceFlow id="F12_no" name="Unavailable" sourceRef="DBOK" targetRef="AuditDB" />
+    <ns0:sequenceFlow id="F13" sourceRef="AuditDB" targetRef="OpenDB" />
+    <ns0:sequenceFlow id="F14" sourceRef="OpenDB" targetRef="ResolveDB" />
+    <ns0:sequenceFlow id="F15" sourceRef="ResolveDB" targetRef="EndDB" />
+    <ns0:sequenceFlow id="F16" sourceRef="ReviewAccount" targetRef="CustomerAction" />
+    <ns0:sequenceFlow id="F20_help" name="Help / arrangement" sourceRef="CustomerAction" targetRef="RequestHelp" />
+    <ns0:sequenceFlow id="F25" name="Promise-to-pay" sourceRef="CustomerAction" targetRef="EnterPromise" />
+    <ns0:sequenceFlow id="F26" sourceRef="EnterPromise" targetRef="ValidatePromise" />
+    <ns0:sequenceFlow id="F27" sourceRef="ValidatePromise" targetRef="PromiseOK" />
+    <ns0:sequenceFlow id="F28_no" name="Invalid" sourceRef="PromiseOK" targetRef="PromiseRetry" />
+    <ns0:sequenceFlow id="F35_yes" name="Valid" sourceRef="PromiseOK" targetRef="WritePromise" />
+    <ns0:sequenceFlow id="F42" sourceRef="OpenWriteIncident" targetRef="ResolveWriteIncident" />
+    <ns0:sequenceFlow id="F43" sourceRef="ResolveWriteIncident" targetRef="EndWriteIncident" />
+    <ns0:sequenceFlow id="F18" sourceRef="Abandon" targetRef="AuditAbandon" />
+    <ns0:sequenceFlow id="F19" sourceRef="AuditAbandon" targetRef="EndAbandon" />
+    <ns0:sequenceFlow id="F21" sourceRef="RequestHelp" targetRef="AuditReferral" />
+    <ns0:sequenceFlow id="F22" sourceRef="AuditReferral" targetRef="CreateReferral" />
+    <ns0:sequenceFlow id="F23" sourceRef="CreateReferral" targetRef="RepTriage" />
+    <ns0:sequenceFlow id="F53" name="Re-triage with reason" sourceRef="ReturnTriage" targetRef="RepTriage" />
+    <ns0:sequenceFlow id="F24" sourceRef="RepTriage" targetRef="RouteCase" />
+    <ns0:sequenceFlow id="F44_dispute" name="Dispute" sourceRef="RouteCase" targetRef="DisputeReview" />
+    <ns0:sequenceFlow id="F45_compliance" name="Compliance / legal" sourceRef="RouteCase" targetRef="ComplianceReview" />
+    <ns0:sequenceFlow id="F46_manager" name="Manager escalation" sourceRef="RouteCase" targetRef="ManagerReview" />
+    <ns0:sequenceFlow id="F47_general" name="General support / payment-plan request" sourceRef="RouteCase" targetRef="EndDB" />
+    <ns0:sequenceFlow id="F48" sourceRef="DisputeReview" targetRef="ReviewDecision" />
+    <ns0:sequenceFlow id="F49" sourceRef="ComplianceReview" targetRef="ReviewDecision" />
+    <ns0:sequenceFlow id="F50" sourceRef="ManagerReview" targetRef="ReviewDecision" />
+    <ns0:sequenceFlow id="F51" sourceRef="GeneralReview" targetRef="ReviewDecision" />
+    <ns0:sequenceFlow id="F03" sourceRef="CheckIdentity" targetRef="IdentityOK" />
+    <ns0:sequenceFlow id="F04_yes" name="Yes" sourceRef="IdentityOK" targetRef="GetAccount" />
+    <ns0:sequenceFlow id="F04_no" name="No" sourceRef="IdentityOK" targetRef="IdentityRetry" />
+    <ns0:sequenceFlow id="F17_abandon" name="Customer leaves" sourceRef="ReviewAccount" targetRef="Abandon" />
+    <ns0:sequenceFlow id="F39" sourceRef="ConfirmPromise" targetRef="EndSuccess" />
+    <ns0:sequenceFlow id="F38" sourceRef="AuditSuccess" targetRef="ConfirmPromise" />
+    <ns0:sequenceFlow id="F37_yes" name="Saved" sourceRef="WriteOK" targetRef="AuditSuccess" />
+    <ns0:sequenceFlow id="F36" sourceRef="WritePromise" targetRef="WriteOK" />
+    <ns0:sequenceFlow id="F40_no" name="Write failed" sourceRef="WriteOK" targetRef="AuditWriteFail" />
+    <ns0:sequenceFlow id="F41" sourceRef="AuditWriteFail" targetRef="OpenWriteIncident" />
+    <ns0:sequenceFlow id="F52_return" name="Misclassified / wrong owner" sourceRef="ReviewDecision" targetRef="ReturnTriage" />
+    <ns0:sequenceFlow id="F33" sourceRef="OpenInvalid" targetRef="ResolveInvalid" />
+    <ns0:sequenceFlow id="F34" sourceRef="ResolveInvalid" targetRef="EndInvalid" />
+    <ns0:sequenceFlow id="F31_final" name="No retries left" sourceRef="PromiseRetry" targetRef="AuditInvalid" />
+    <ns0:sequenceFlow id="F32" sourceRef="AuditInvalid" targetRef="OpenInvalid" />
+    <ns0:sequenceFlow id="F29_retry" name="Retry available" sourceRef="PromiseRetry" targetRef="CorrectPromise" />
+    <ns0:sequenceFlow id="F54_complete" name="Resolved / decision recorded" sourceRef="ReviewDecision" targetRef="AuditRep" />
+    <ns0:sequenceFlow id="F55" sourceRef="AuditRep" targetRef="EndRep" />
+    <ns0:sequenceFlow id="F30_retry" sourceRef="CorrectPromise" targetRef="ValidatePromise" />
+    <ns0:serviceTask id="AuditAbandon" name="Audit abandoned session and last completed step">
+      <ns0:incoming>F18</ns0:incoming>
+      <ns0:outgoing>F19</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:endEvent id="EndAbandon" name="Abandonment recorded - no commitment created">
+      <ns0:incoming>F19</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:serviceTask id="CheckIdentity" name="Validate identity details">
+      <ns0:incoming>F02</ns0:incoming>
+      <ns0:incoming>F06_retry</ns0:incoming>
+      <ns0:outgoing>F03</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:startEvent id="Start" name="Customer enters portal">
+      <ns0:outgoing>F01</ns0:outgoing>
+    </ns0:startEvent>
+    <ns0:userTask id="EnterIdentity" name="Enter identity details">
+      <ns0:incoming>F01</ns0:incoming>
+      <ns0:outgoing>F02</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:serviceTask id="GetAccount" name="Retrieve account summary from legacy database">
+      <ns0:incoming>F04_yes</ns0:incoming>
+      <ns0:outgoing>F11</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="AuditIDFail" name="Audit final identity failure">
+      <ns0:incoming>F07_final</ns0:incoming>
+      <ns0:outgoing>F08</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="AuditDB" name="Audit database error and failed operation">
+      <ns0:incoming>F12_no</ns0:incoming>
+      <ns0:incoming>F08</ns0:incoming>
+      <ns0:outgoing>F13</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:exclusiveGateway id="CustomerAction" name="Customer next action?">
+      <ns0:incoming>F16</ns0:incoming>
+      <ns0:outgoing>F20_help</ns0:outgoing>
+      <ns0:outgoing>F25</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:exclusiveGateway id="DBOK" name="Account data available?">
+      <ns0:incoming>F11</ns0:incoming>
+      <ns0:outgoing>F12_yes</ns0:outgoing>
+      <ns0:outgoing>F12_no</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:serviceTask id="AuditReferral" name="Audit referral reason and preserve customer/account context">
+      <ns0:incoming>F21</ns0:incoming>
+      <ns0:outgoing>F22</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:userTask id="EnterPromise" name="Enter promise-to-pay date and amount">
+      <ns0:incoming>F25</ns0:incoming>
+      <ns0:outgoing>F26</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="RequestHelp" name="Request representative assistance / payment arrangement">
+      <ns0:incoming>F20_help</ns0:incoming>
+      <ns0:outgoing>F21</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="CorrectPromise" name="Correct date or missing fields and retry (one retry)">
+      <ns0:incoming>F29_retry</ns0:incoming>
+      <ns0:outgoing>F30_retry</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:serviceTask id="ValidatePromise" name="Validate date, amount and required fields">
+      <ns0:incoming>F26</ns0:incoming>
+      <ns0:incoming>F30_retry</ns0:incoming>
+      <ns0:outgoing>F27</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:exclusiveGateway id="PromiseOK" name="Submission valid?">
+      <ns0:incoming>F27</ns0:incoming>
+      <ns0:outgoing>F28_no</ns0:outgoing>
+      <ns0:outgoing>F35_yes</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:exclusiveGateway id="PromiseRetry" name="Retry available?">
+      <ns0:incoming>F28_no</ns0:incoming>
+      <ns0:outgoing>F29_retry</ns0:outgoing>
+      <ns0:outgoing>F31_final</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:serviceTask id="AuditInvalid" name="Audit final validation failure and field-level reason">
+      <ns0:incoming>F31_final</ns0:incoming>
+      <ns0:outgoing>F32</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="OpenInvalid" name="Create tracked portal-support work item">
+      <ns0:incoming>F32</ns0:incoming>
+      <ns0:outgoing>F33</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="WritePromise" name="Write promise-to-pay to account record">
+      <ns0:incoming>F35_yes</ns0:incoming>
+      <ns0:outgoing>F36</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:exclusiveGateway id="WriteOK" name="Write-back successful?">
+      <ns0:incoming>F36</ns0:incoming>
+      <ns0:outgoing>F37_yes</ns0:outgoing>
+      <ns0:outgoing>F40_no</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:userTask id="ResolveInvalid" name="Portal support owner investigates and follows up">
+      <ns0:incoming>F33</ns0:incoming>
+      <ns0:outgoing>F34</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="ResolveWriteIncident" name="Technical support / confirmed database owner investigates">
+      <ns0:incoming>F42</ns0:incoming>
+      <ns0:outgoing>F43</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:exclusiveGateway id="ReviewDecision" name="Review outcome?">
+      <ns0:incoming>F48</ns0:incoming>
+      <ns0:incoming>F49</ns0:incoming>
+      <ns0:incoming>F50</ns0:incoming>
+      <ns0:incoming>F51</ns0:incoming>
+      <ns0:outgoing>F52_return</ns0:outgoing>
+      <ns0:outgoing>F54_complete</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:userTask id="ComplianceReview" name="Compliance/legal case owner reviews - route owner to be confirmed by Daniel Okoye">
+      <ns0:incoming>F45_compliance</ns0:incoming>
+      <ns0:outgoing>F49</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="ResolveDB" name="Technical support / confirmed database owner investigates">
+      <ns0:incoming>F14</ns0:incoming>
+      <ns0:outgoing>F15</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="ManagerReview" name="Collections manager reviews escalation and decides intervention">
+      <ns0:incoming>F46_manager</ns0:incoming>
+      <ns0:outgoing>F50</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="GeneralReview" name="Assigned collections representative handles general support / plan request">
+      <ns0:incoming>Flow_19ztuth</ns0:incoming>
+      <ns0:outgoing>F51</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:userTask id="DisputeReview" name="Disputes case owner reviews balance and evidence">
+      <ns0:incoming>F44_dispute</ns0:incoming>
+      <ns0:outgoing>F48</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:exclusiveGateway id="IdentityRetry" name="Retry available?">
+      <ns0:incoming>F04_no</ns0:incoming>
+      <ns0:outgoing>F07_final</ns0:outgoing>
+      <ns0:outgoing>F05_retry</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:sequenceFlow id="F07_final" name="No retries left" sourceRef="IdentityRetry" targetRef="AuditIDFail" />
+    <ns0:sequenceFlow id="F05_retry" name="Retry available" sourceRef="IdentityRetry" targetRef="CorrectIdentity" />
+    <ns0:exclusiveGateway id="IdentityOK" name="Identity verified?">
+      <ns0:incoming>F03</ns0:incoming>
+      <ns0:outgoing>F04_no</ns0:outgoing>
+      <ns0:outgoing>F04_yes</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:endEvent id="EndRep" name="Case closed or next action assigned to named role">
+      <ns0:incoming>F55</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:endEvent id="EndInvalid" name="Support item closed / next action assigned">
+      <ns0:incoming>F34</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:serviceTask id="AuditSuccess" name="Audit commitment, timestamp, account reference and status">
+      <ns0:incoming>F37_yes</ns0:incoming>
+      <ns0:outgoing>F38</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:serviceTask id="ConfirmPromise" name="Confirm promise recorded (not payment received)">
+      <ns0:incoming>F38</ns0:incoming>
+      <ns0:outgoing>F39</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:endEvent id="EndSuccess" name="Self-service completed">
+      <ns0:incoming>F39</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:sequenceFlow id="Flow_19ztuth" name="CR Rep" sourceRef="RouteCase" targetRef="GeneralReview" />
+    <ns0:serviceTask id="OpenIDCase" name="Create tracked case - Collections verification queue">
+      <ns0:outgoing>F09</ns0:outgoing>
+    </ns0:serviceTask>
+    <ns0:userTask id="ResolveID" name="Collections verification owner reviews and contacts customer">
+      <ns0:incoming>F09</ns0:incoming>
+      <ns0:outgoing>F10</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:endEvent id="EndID" name="Verification case closed / next action assigned">
+      <ns0:incoming>F10</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:userTask id="RepTriage" name="Collections representative triages and classifies case">
+      <ns0:incoming>F23</ns0:incoming>
+      <ns0:incoming>F53</ns0:incoming>
+      <ns0:outgoing>F24</ns0:outgoing>
+    </ns0:userTask>
+    <ns0:endEvent id="EndWriteIncident" name="Incident resolved / workaround recorded">
+      <ns0:incoming>F43</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:endEvent id="EndDB" name="Incident resolved / workaround recorded">
+      <ns0:incoming>F15</ns0:incoming>
+      <ns0:incoming>F47_general</ns0:incoming>
+    </ns0:endEvent>
+    <ns0:exclusiveGateway id="RouteCase" name="Correct review category?">
+      <ns0:incoming>F24</ns0:incoming>
+      <ns0:outgoing>F44_dispute</ns0:outgoing>
+      <ns0:outgoing>F45_compliance</ns0:outgoing>
+      <ns0:outgoing>F46_manager</ns0:outgoing>
+      <ns0:outgoing>F47_general</ns0:outgoing>
+      <ns0:outgoing>Flow_19ztuth</ns0:outgoing>
+    </ns0:exclusiveGateway>
+    <ns0:serviceTask id="CreateReferral" name="Create tracked referral for representative triage">
+      <ns0:incoming>F22</ns0:incoming>
+      <ns0:outgoing>F23</ns0:outgoing>
+    </ns0:serviceTask>
+  </ns0:process>
+  <ns1:BPMNDiagram id="Diagram_SR_v3">
+    <ns1:BPMNPlane id="Plane_SR_v3" bpmnElement="Collaboration_SR_v3">
+      <ns1:BPMNShape id="Participant_SR_di" bpmnElement="Participant_SR" isHorizontal="true">
+        <ns2:Bounds x="160" y="100" width="3560" height="1147" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="Lane_Rep_di" bpmnElement="Lane_Rep" isHorizontal="true">
+        <ns2:Bounds x="160" y="730" width="3560" height="517" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="Lane_Portal_di" bpmnElement="Lane_Portal" isHorizontal="true">
+        <ns2:Bounds x="160" y="340" width="3560" height="390" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="Lane_Customer_di" bpmnElement="Lane_Customer" isHorizontal="true">
+        <ns2:Bounds x="160" y="100" width="3560" height="240" />
+        <ns1:BPMNLabel />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="CorrectIdentity_di" bpmnElement="CorrectIdentity">
+        <ns2:Bounds x="700" y="165" width="180" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="OpenDB_di" bpmnElement="OpenDB">
+        <ns2:Bounds x="1500" y="535" width="220" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="Activity_04hpd6m_di" bpmnElement="Abandon">
+        <ns2:Bounds x="920" y="190" width="100" height="80" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditWriteFail_di" bpmnElement="AuditWriteFail">
+        <ns2:Bounds x="2945" y="507" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="OpenWriteIncident_di" bpmnElement="OpenWriteIncident">
+        <ns2:Bounds x="2930" y="625" width="220" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ReturnTriage_di" bpmnElement="ReturnTriage">
+        <ns2:Bounds x="2680" y="1052" width="220" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditRep_di" bpmnElement="AuditRep">
+        <ns2:Bounds x="3255" y="777" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ReviewAccount_di" bpmnElement="ReviewAccount">
+        <ns2:Bounds x="1110" y="197" width="165" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditAbandon_di" bpmnElement="AuditAbandon">
+        <ns2:Bounds x="843" y="377" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndAbandon_di" bpmnElement="EndAbandon">
+        <ns2:Bounds x="1082" y="392" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1059" y="428" width="82" height="53" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="CheckIdentity_di" bpmnElement="CheckIdentity">
+        <ns2:Bounds x="457" y="487" width="165" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="Start_di" bpmnElement="Start">
+        <ns2:Bounds x="262" y="180" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="239" y="216" width="82" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EnterIdentity_di" bpmnElement="EnterIdentity">
+        <ns2:Bounds x="340" y="165" width="160" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="IdentityOK_di" bpmnElement="IdentityOK" isMarkerVisible="true">
+        <ns2:Bounds x="700" y="487" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="684" y="463" width="81" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="GetAccount_di" bpmnElement="GetAccount">
+        <ns2:Bounds x="885" y="487" width="170" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="IdentityRetry_di" bpmnElement="IdentityRetry" isMarkerVisible="true">
+        <ns2:Bounds x="765" y="617" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="750" y="692" width="79" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditIDFail_di" bpmnElement="AuditIDFail">
+        <ns2:Bounds x="935" y="617" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditDB_di" bpmnElement="AuditDB">
+        <ns2:Bounds x="1225" y="617" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="CustomerAction_di" bpmnElement="CustomerAction" isMarkerVisible="true">
+        <ns2:Bounds x="1360" y="387" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1349" y="452" width="72" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="DBOK_di" bpmnElement="DBOK" isMarkerVisible="true">
+        <ns2:Bounds x="1168" y="487" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1161" y="552" width="65" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditReferral_di" bpmnElement="AuditReferral">
+        <ns2:Bounds x="1520" y="450" width="200" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EnterPromise_di" bpmnElement="EnterPromise">
+        <ns2:Bounds x="1527" y="127" width="165" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="RequestHelp_di" bpmnElement="RequestHelp">
+        <ns2:Bounds x="1530" y="237" width="180" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="CorrectPromise_di" bpmnElement="CorrectPromise">
+        <ns2:Bounds x="1920" y="127" width="180" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ValidatePromise_di" bpmnElement="ValidatePromise">
+        <ns2:Bounds x="1777" y="387" width="175" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="PromiseOK_di" bpmnElement="PromiseOK" isMarkerVisible="true">
+        <ns2:Bounds x="2005" y="387" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1985.5" y="363" width="89" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="PromiseRetry_di" bpmnElement="PromiseRetry" isMarkerVisible="true">
+        <ns2:Bounds x="2135" y="467" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2121" y="532" width="79" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditInvalid_di" bpmnElement="AuditInvalid">
+        <ns2:Bounds x="2345" y="467" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="OpenInvalid_di" bpmnElement="OpenInvalid">
+        <ns2:Bounds x="2687" y="467" width="205" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="WritePromise_di" bpmnElement="WritePromise">
+        <ns2:Bounds x="2470" y="387" width="170" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="WriteOK_di" bpmnElement="WriteOK" isMarkerVisible="true">
+        <ns2:Bounds x="3015" y="387" width="50" height="65" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3051" y="436.5" width="58" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ResolveInvalid_di" bpmnElement="ResolveInvalid">
+        <ns2:Bounds x="3110" y="932" width="220" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ResolveWriteIncident_di" bpmnElement="ResolveWriteIncident">
+        <ns2:Bounds x="1780" y="1112" width="240" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ReviewDecision_di" bpmnElement="ReviewDecision" isMarkerVisible="true">
+        <ns2:Bounds x="2725" y="803" width="50" height="50" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2693" y="774" width="54" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ComplianceReview_di" bpmnElement="ComplianceReview">
+        <ns2:Bounds x="2350" y="790" width="220" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ResolveDB_di" bpmnElement="ResolveDB">
+        <ns2:Bounds x="1785" y="1002" width="230" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ManagerReview_di" bpmnElement="ManagerReview">
+        <ns2:Bounds x="2367" y="885" width="205" height="70" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="GeneralReview_di" bpmnElement="GeneralReview">
+        <ns2:Bounds x="2367" y="975" width="205" height="70" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="DisputeReview_di" bpmnElement="DisputeReview">
+        <ns2:Bounds x="2367" y="635" width="205" height="70" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndRep_di" bpmnElement="EndRep">
+        <ns2:Bounds x="3522" y="792" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3504" y="835" width="74" height="53" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndInvalid_di" bpmnElement="EndInvalid">
+        <ns2:Bounds x="3422" y="952" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3402" y="988" width="77" height="40" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="AuditSuccess_di" bpmnElement="AuditSuccess">
+        <ns2:Bounds x="3255" y="387" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ConfirmPromise_di" bpmnElement="ConfirmPromise">
+        <ns2:Bounds x="3495" y="387" width="190" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndSuccess_di" bpmnElement="EndSuccess">
+        <ns2:Bounds x="3572" y="252" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3561" y="214.5" width="58" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="OpenIDCase_di" bpmnElement="OpenIDCase">
+        <ns2:Bounds x="1505" y="637" width="210" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="ResolveID_di" bpmnElement="ResolveID">
+        <ns2:Bounds x="1505" y="850" width="210" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndID_di" bpmnElement="EndID">
+        <ns2:Bounds x="1592" y="1022" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1569" y="1058" width="81" height="40" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="RepTriage_di" bpmnElement="RepTriage">
+        <ns2:Bounds x="1760" y="750" width="210" height="75" />
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndWriteIncident_di" bpmnElement="EndWriteIncident">
+        <ns2:Bounds x="2072" y="1132" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2048" y="1168" width="84" height="40" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="EndDB_di" bpmnElement="EndDB">
+        <ns2:Bounds x="2072" y="1022" width="36" height="36" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2048" y="1058" width="84" height="40" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="RouteCase_di" bpmnElement="RouteCase" isMarkerVisible="true">
+        <ns2:Bounds x="2065" y="763" width="50" height="50" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2090" y="735.5" width="71" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNShape>
+      <ns1:BPMNShape id="CreateReferral_di" bpmnElement="CreateReferral">
+        <ns2:Bounds x="1760" y="607" width="210" height="65" />
+      </ns1:BPMNShape>
+      <ns1:BPMNEdge id="F01_di" bpmnElement="F01">
+        <ns3:waypoint x="298" y="198" />
+        <ns3:waypoint x="340" y="198" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F02_di" bpmnElement="F02">
+        <ns3:waypoint x="420" y="230" />
+        <ns3:waypoint x="420" y="520" />
+        <ns3:waypoint x="457" y="520" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F05_retry_di" bpmnElement="F05_retry">
+        <ns3:waypoint x="790" y="617" />
+        <ns3:waypoint x="790" y="230" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="713" y="433" width="73" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F06_retry_di" bpmnElement="F06_retry">
+        <ns3:waypoint x="700" y="198" />
+        <ns3:waypoint x="540" y="198" />
+        <ns3:waypoint x="540" y="487" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F07_final_di" bpmnElement="F07_final">
+        <ns3:waypoint x="815" y="650" />
+        <ns3:waypoint x="935" y="650" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="845" y="633" width="66" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F08_di" bpmnElement="F08">
+        <ns3:waypoint x="1125" y="650" />
+        <ns3:waypoint x="1225" y="650" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F09_di" bpmnElement="F09">
+        <ns3:waypoint x="1610" y="702" />
+        <ns3:waypoint x="1610" y="850" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F10_di" bpmnElement="F10">
+        <ns3:waypoint x="1610" y="925" />
+        <ns3:waypoint x="1610" y="1022" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F11_di" bpmnElement="F11">
+        <ns3:waypoint x="1055" y="520" />
+        <ns3:waypoint x="1168" y="520" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F12_yes_di" bpmnElement="F12_yes">
+        <ns3:waypoint x="1193" y="487" />
+        <ns3:waypoint x="1193" y="262" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1207" y="433" width="45" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F12_no_di" bpmnElement="F12_no">
+        <ns3:waypoint x="1218" y="520" />
+        <ns3:waypoint x="1260" y="520" />
+        <ns3:waypoint x="1260" y="617" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1221" y="496" width="58" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F13_di" bpmnElement="F13">
+        <ns3:waypoint x="1415" y="650" />
+        <ns3:waypoint x="1458" y="650" />
+        <ns3:waypoint x="1458" y="568" />
+        <ns3:waypoint x="1500" y="568" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F14_di" bpmnElement="F14">
+        <ns3:waypoint x="1720" y="568" />
+        <ns3:waypoint x="1750" y="568" />
+        <ns3:waypoint x="1750" y="1040" />
+        <ns3:waypoint x="1785" y="1040" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F15_di" bpmnElement="F15">
+        <ns3:waypoint x="2015" y="1040" />
+        <ns3:waypoint x="2072" y="1040" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F16_di" bpmnElement="F16">
+        <ns3:waypoint x="1275" y="230" />
+        <ns3:waypoint x="1320" y="230" />
+        <ns3:waypoint x="1320" y="420" />
+        <ns3:waypoint x="1360" y="420" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F20_help_di" bpmnElement="F20_help">
+        <ns3:waypoint x="1410" y="420" />
+        <ns3:waypoint x="1470" y="420" />
+        <ns3:waypoint x="1470" y="270" />
+        <ns3:waypoint x="1530" y="270" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1438" y="426" width="63" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F25_di" bpmnElement="F25">
+        <ns3:waypoint x="1385" y="387" />
+        <ns3:waypoint x="1385" y="160" />
+        <ns3:waypoint x="1527" y="160" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1418" y="135" width="75" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F26_di" bpmnElement="F26">
+        <ns3:waypoint x="1692" y="160" />
+        <ns3:waypoint x="1740" y="160" />
+        <ns3:waypoint x="1740" y="420" />
+        <ns3:waypoint x="1777" y="420" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F27_di" bpmnElement="F27">
+        <ns3:waypoint x="1952" y="420" />
+        <ns3:waypoint x="2005" y="420" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F28_no_di" bpmnElement="F28_no">
+        <ns3:waypoint x="2030" y="452" />
+        <ns3:waypoint x="2030" y="500" />
+        <ns3:waypoint x="2135" y="500" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2031" y="479" width="32" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F35_yes_di" bpmnElement="F35_yes">
+        <ns3:waypoint x="2055" y="420" />
+        <ns3:waypoint x="2470" y="420" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2424" y="403" width="24" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F42_di" bpmnElement="F42">
+        <ns3:waypoint x="3040" y="690" />
+        <ns3:waypoint x="3040" y="1220" />
+        <ns3:waypoint x="1900" y="1220" />
+        <ns3:waypoint x="1900" y="1187" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F43_di" bpmnElement="F43">
+        <ns3:waypoint x="2020" y="1150" />
+        <ns3:waypoint x="2072" y="1150" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F18_di" bpmnElement="F18">
+        <ns3:waypoint x="938" y="270" />
+        <ns3:waypoint x="938" y="377" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F19_di" bpmnElement="F19">
+        <ns3:waypoint x="1033" y="410" />
+        <ns3:waypoint x="1082" y="410" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F21_di" bpmnElement="F21">
+        <ns3:waypoint x="1620" y="302" />
+        <ns3:waypoint x="1620" y="450" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F22_di" bpmnElement="F22">
+        <ns3:waypoint x="1720" y="483" />
+        <ns3:waypoint x="1865" y="483" />
+        <ns3:waypoint x="1865" y="607" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F23_di" bpmnElement="F23">
+        <ns3:waypoint x="1865" y="672" />
+        <ns3:waypoint x="1865" y="750" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F53_di" bpmnElement="F53">
+        <ns3:waypoint x="2680" y="1090" />
+        <ns3:waypoint x="2150" y="1090" />
+        <ns3:waypoint x="2150" y="880" />
+        <ns3:waypoint x="1865" y="880" />
+        <ns3:waypoint x="1865" y="825" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2597" y="1106" width="68" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F24_di" bpmnElement="F24">
+        <ns3:waypoint x="1970" y="788" />
+        <ns3:waypoint x="2065" y="788" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F44_dispute_di" bpmnElement="F44_dispute">
+        <ns3:waypoint x="2090" y="763" />
+        <ns3:waypoint x="2090" y="670" />
+        <ns3:waypoint x="2367" y="670" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2251" y="674" width="38" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F45_compliance_di" bpmnElement="F45_compliance">
+        <ns3:waypoint x="2115" y="788" />
+        <ns3:waypoint x="2180" y="788" />
+        <ns3:waypoint x="2180" y="828" />
+        <ns3:waypoint x="2350" y="828" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2218" y="798" width="65" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F46_manager_di" bpmnElement="F46_manager">
+        <ns3:waypoint x="2115" y="788" />
+        <ns3:waypoint x="2180" y="788" />
+        <ns3:waypoint x="2180" y="920" />
+        <ns3:waypoint x="2367" y="920" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2226" y="886" width="50" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F47_general_di" bpmnElement="F47_general">
+        <ns3:waypoint x="2090" y="813" />
+        <ns3:waypoint x="2090" y="1022" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2004" y="967" width="85" height="40" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F48_di" bpmnElement="F48">
+        <ns3:waypoint x="2572" y="670" />
+        <ns3:waypoint x="2750" y="670" />
+        <ns3:waypoint x="2750" y="803" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F49_di" bpmnElement="F49">
+        <ns3:waypoint x="2570" y="828" />
+        <ns3:waypoint x="2725" y="828" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F50_di" bpmnElement="F50">
+        <ns3:waypoint x="2572" y="920" />
+        <ns3:waypoint x="2750" y="920" />
+        <ns3:waypoint x="2750" y="853" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F51_di" bpmnElement="F51">
+        <ns3:waypoint x="2572" y="1010" />
+        <ns3:waypoint x="2750" y="1010" />
+        <ns3:waypoint x="2750" y="853" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F03_di" bpmnElement="F03">
+        <ns3:waypoint x="622" y="520" />
+        <ns3:waypoint x="700" y="520" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F04_yes_di" bpmnElement="F04_yes">
+        <ns3:waypoint x="750" y="520" />
+        <ns3:waypoint x="885" y="520" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="809" y="496" width="18" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F04_no_di" bpmnElement="F04_no">
+        <ns3:waypoint x="725" y="552" />
+        <ns3:waypoint x="725" y="650" />
+        <ns3:waypoint x="765" y="650" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="734" y="594" width="15" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F17_abandon_di" bpmnElement="F17_abandon">
+        <ns3:waypoint x="1110" y="230" />
+        <ns3:waypoint x="1020" y="230" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="1023" y="203" width="83" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F39_di" bpmnElement="F39">
+        <ns3:waypoint x="3590" y="387" />
+        <ns3:waypoint x="3590" y="288" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F38_di" bpmnElement="F38">
+        <ns3:waypoint x="3445" y="420" />
+        <ns3:waypoint x="3495" y="420" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F37_yes_di" bpmnElement="F37_yes">
+        <ns3:waypoint x="3065" y="420" />
+        <ns3:waypoint x="3255" y="420" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3144" y="396" width="32" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F36_di" bpmnElement="F36">
+        <ns3:waypoint x="2640" y="420" />
+        <ns3:waypoint x="3015" y="420" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F40_no_di" bpmnElement="F40_no">
+        <ns3:waypoint x="3040" y="452" />
+        <ns3:waypoint x="3040" y="507" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="3052" y="470" width="55" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F41_di" bpmnElement="F41">
+        <ns3:waypoint x="3040" y="572" />
+        <ns3:waypoint x="3040" y="625" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F52_return_di" bpmnElement="F52_return">
+        <ns3:waypoint x="2763" y="840" />
+        <ns3:waypoint x="2940" y="840" />
+        <ns3:waypoint x="2940" y="1090" />
+        <ns3:waypoint x="2900" y="1090" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2840" y="1006" width="94" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F33_di" bpmnElement="F33">
+        <ns3:waypoint x="2790" y="532" />
+        <ns3:waypoint x="2790" y="710" />
+        <ns3:waypoint x="3220" y="710" />
+        <ns3:waypoint x="3220" y="932" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F34_di" bpmnElement="F34">
+        <ns3:waypoint x="3330" y="970" />
+        <ns3:waypoint x="3422" y="970" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F31_final_di" bpmnElement="F31_final">
+        <ns3:waypoint x="2185" y="500" />
+        <ns3:waypoint x="2345" y="500" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2218" y="478" width="66" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F32_di" bpmnElement="F32">
+        <ns3:waypoint x="2535" y="500" />
+        <ns3:waypoint x="2687" y="500" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F29_retry_di" bpmnElement="F29_retry">
+        <ns3:waypoint x="2160" y="467" />
+        <ns3:waypoint x="2160" y="160" />
+        <ns3:waypoint x="2100" y="160" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2138" y="301" width="73" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F54_complete_di" bpmnElement="F54_complete">
+        <ns3:waypoint x="2775" y="828" />
+        <ns3:waypoint x="3255" y="828" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2826" y="798" width="87" height="27" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F55_di" bpmnElement="F55">
+        <ns3:waypoint x="3445" y="810" />
+        <ns3:waypoint x="3522" y="810" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="F30_retry_di" bpmnElement="F30_retry">
+        <ns3:waypoint x="1920" y="160" />
+        <ns3:waypoint x="1865" y="160" />
+        <ns3:waypoint x="1865" y="387" />
+      </ns1:BPMNEdge>
+      <ns1:BPMNEdge id="Flow_19ztuth_di" bpmnElement="Flow_19ztuth">
+        <ns3:waypoint x="2115" y="788" />
+        <ns3:waypoint x="2180" y="788" />
+        <ns3:waypoint x="2180" y="1010" />
+        <ns3:waypoint x="2367" y="1010" />
+        <ns1:BPMNLabel>
+          <ns2:Bounds x="2280" y="993" width="40" height="14" />
+        </ns1:BPMNLabel>
+      </ns1:BPMNEdge>
+    </ns1:BPMNPlane>
+  </ns1:BPMNDiagram>
+</ns0:definitions>
