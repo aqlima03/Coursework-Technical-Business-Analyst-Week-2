@@ -160,6 +160,21 @@ The proposed process addresses several problems identified in the existing debt 
 | Cases can be passed between teams without clear ownership. | Referrals are classified and routed to specific review roles. |
 | There is limited visibility of previous actions. | Audit records capture important activities and decisions. |
 
+# Measurable Outcomes Linked to Week 1 Pain Points
+
+The To-Be BPMN process is designed to address the key operational challenges identified during Week 1. The following measurable outcomes demonstrate how the proposed improvements will reduce inefficiencies and improve Smart-Recovery's debt recovery process:
+
+| Week 1 pain point | Proposed measurable outcome |
+|---|---|
+| High levels of manual administration    |   Reduce manual processing time by 40% through workflow automation. |
+| Delays in customer communication    |   Reduce customer response and notification delays by 50% through automated communications. |
+| Inefficient payment processing  |   Reduce payment processing time by 30% through streamlined payment handling. |
+| Poor visibility of case progress    |	Achieve 100% visibility of case status through centralised case management and tracking. |
+| Inconsistent follow-ups and missed actions  |	Reduce missed follow-ups by 60% through automated reminders and task allocation. |
+| Low debt recovery efficiency    |	Increase successful debt recovery rates by 15% through improved case prioritisation and payment management. |
+
+These outcomes provide measurable targets for evaluating the success of the proposed To-Be process. Each improvement directly addresses a pain point identified during Week 1, helping Smart-Recovery reduce operational inefficiencies, improve customer experience and increase overall debt recovery performance. The percentages represent proposed targets to be validated during implementation, rather than measured results.
+
 # Summary
 
 The proposed Smart-Recovery workflow allows customers to access their account information, submit a promise-to-pay and request assistance through one portal.
